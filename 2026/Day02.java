@@ -49,12 +49,7 @@ public class Day02 {
 		int distance = 0;
 		
 		for (char c : program.toCharArray()) {
-			int newPosition = -1;
-			
-			// Position des nächsten Buchstabens berechnen
-			for (int i = 0; i < tmp.length; i++) {
-				if (tmp[i] == c) { newPosition = i; break;}			
-			}
+			int newPosition = code.indexOf(c);
 			
 			//Distanz berechnen
 			if (position == newPosition) { 
