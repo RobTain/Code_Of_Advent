@@ -21,15 +21,32 @@ public class Day02 {
 			e.printStackTrace();
 		}
 		
-		System.out.println("Ergebnis Teil 1: " + getDistance(input, "roygbv"));
+		System.out.println("Ergebnis Teil 1: " + getDistance(input.get(0), "roygbv"));
+		System.out.println("Ergebnis Teil 2: " + rearrangeDistance(input.get(0), "roygbv"));
 	}
 
-	private static Integer getDistance(List<String> input, String code) {
+	private static Integer rearrangeDistance(String program, String code) {
+		String newProgram = "";
+		
+		newProgram += updateProgram((int) program.chars().filter(c -> c == 'r').count(), 'r');
+		newProgram += updateProgram((int) program.chars().filter(c -> c == 'v').count(), 'v');
+		newProgram += updateProgram((int) program.chars().filter(c -> c == 'b').count(), 'b');
+		newProgram += updateProgram((int) program.chars().filter(c -> c == 'g').count(), 'g');
+		newProgram += updateProgram((int) program.chars().filter(c -> c == 'y').count(), 'y');
+		newProgram += updateProgram((int) program.chars().filter(c -> c == 'o').count(), 'o');
+		
+		return getDistance(newProgram, code);
+	}
+
+	private static String updateProgram(int count, char c) {
+		 return String.valueOf(c).repeat(count);
+	}
+
+	private static Integer getDistance(String program, String code) {
 		char[] tmp = code.toCharArray();
 		
 		int position = 0;
 		int distance = 0;
-		String program = input.get(0);
 		
 		for (char c : program.toCharArray()) {
 			int newPosition = -1;
